@@ -128,55 +128,65 @@
                         </div>
 
                         <!-- List Notifikasi (DIPERBAIKI: Menggunakan Form agar status berubah saat diklik) -->
-                        <div class="max-h-80 overflow-y-auto custom-scrollbar">
-                            @forelse(auth()->user()->notifications->take(10) as $notification)
-                                @php
-                                    $isUnread = is_null($notification->read_at);
-                                    $type = $notification->data['type'] ?? 'info';
-                                    
-                                    $iconMap = [
-                                        'expiring' => ['bg-amber-50 text-amber-600', 'M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z'],
-                                        'expired'  => ['bg-red-50 text-red-600', 'M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z'],
-                                        'info'     => ['bg-blue-50 text-blue-600', 'M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z'],
-                                    ];
-                                    [$iconBg, $iconPath] = $iconMap[$type] ?? $iconMap['info'];
-                                @endphp
-                                
-                                <form action="{{ route('notifications.markAsRead', $notification->id) }}" method="POST" class="block">
-                                    @csrf
-                                    <button type="submit" class="w-full text-left flex gap-3 px-4 py-3 border-b border-gray-50 hover:bg-blue-50/60 transition-colors {{ $isUnread ? 'bg-blue-50/40' : '' }}">
-                                        <div class="flex-shrink-0 w-9 h-9 rounded-full flex items-center justify-center {{ $iconBg }}">
-                                            <svg class="w-4.5 h-4.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="{{ $iconPath }}"/>
-                                            </svg>
-                                        </div>
-                                        <div class="min-w-0 flex-1">
-                                            <p class="text-xs {{ $isUnread ? 'text-gray-900 font-semibold' : 'text-gray-600' }} leading-snug">
-                                                {{ $notification->data['message'] ?? 'Ada pembaruan pada sistem.' }}
-                                            </p>
-                                            <p class="text-[10px] text-gray-400 mt-1 flex items-center gap-1">
-                                                <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
-                                                </svg>
-                                                {{ $notification->created_at->diffForHumans() }}
-                                            </p>
-                                        </div>
-                                        @if($isUnread)
-                                            <span class="flex-shrink-0 w-2 h-2 rounded-full bg-blue-500 mt-1.5"></span>
-                                        @endif
-                                    </button>
-                                </form>
-                            @empty
-                                <div class="py-10 px-4 text-center flex flex-col items-center gap-2">
-                                    <div class="w-12 h-12 rounded-full bg-gray-100 flex items-center justify-center">
-                                        <svg class="w-6 h-6 text-gray-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 13V6a2 2 0 00-2-2H6a2 2 0 00-2 2v7m16 0v5a2 2 0 01-2 2H6a2 2 0 01-2-2v-5m16 0h-2.586a1 1 0 00-.707.293l-2.414 2.414a1 1 0 01-.707.293h-3.172a1 1 0 01-.707-.293l-2.414-2.414A1 1 0 006.586 13H4"/>
-                                        </svg>
-                                    </div>
-                                    <p class="text-xs text-gray-400 font-medium">Tidak ada notifikasi</p>
-                                </div>
-                            @endforelse
-                        </div>
+                        <!-- List Notifikasi (DIPERBAIKI: unread selalu tampil paling atas) -->
+<div class="max-h-80 overflow-y-auto custom-scrollbar">
+    @php
+        // ✨ Ambil notifikasi: yang BELUM dibaca didahulukan, lalu urut terbaru
+        $notifications = auth()->user()->notifications()
+            ->orderByRaw('CASE WHEN read_at IS NULL THEN 0 ELSE 1 END')
+            ->orderBy('created_at', 'desc')
+            ->take(10)
+            ->get();
+    @endphp
+
+    @forelse($notifications as $notification)
+        @php
+            $isUnread = is_null($notification->read_at);
+            $type = $notification->data['type'] ?? 'info';
+
+            $iconMap = [
+                'expiring' => ['bg-amber-50 text-amber-600', 'M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z'],
+                'expired'  => ['bg-red-50 text-red-600', 'M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z'],
+                'info'     => ['bg-blue-50 text-blue-600', 'M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z'],
+            ];
+            [$iconBg, $iconPath] = $iconMap[$type] ?? $iconMap['info'];
+        @endphp
+
+        <form action="{{ route('notifications.markAsRead', $notification->id) }}" method="POST" class="block">
+            @csrf
+            <button type="submit" class="w-full text-left flex gap-3 px-4 py-3 border-b border-gray-50 hover:bg-blue-50/60 transition-colors {{ $isUnread ? 'bg-blue-50/40' : '' }}">
+                <div class="flex-shrink-0 w-9 h-9 rounded-full flex items-center justify-center {{ $iconBg }}">
+                    <svg class="w-4.5 h-4.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="{{ $iconPath }}"/>
+                    </svg>
+                </div>
+                <div class="min-w-0 flex-1">
+                    <p class="text-xs {{ $isUnread ? 'text-gray-900 font-semibold' : 'text-gray-600' }} leading-snug">
+                        {{ $notification->data['message'] ?? 'Ada pembaruan pada sistem.' }}
+                    </p>
+                    <p class="text-[10px] text-gray-400 mt-1 flex items-center gap-1">
+                        <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                        </svg>
+                        {{ $notification->created_at->diffForHumans() }}
+                    </p>
+                </div>
+                @if($isUnread)
+                    <span class="flex-shrink-0 w-2 h-2 rounded-full bg-blue-500 mt-1.5"></span>
+                @endif
+            </button>
+        </form>
+    @empty
+        <div class="py-10 px-4 text-center flex flex-col items-center gap-2">
+            <div class="w-12 h-12 rounded-full bg-gray-100 flex items-center justify-center">
+                <svg class="w-6 h-6 text-gray-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 13V6a2 2 0 00-2-2H6a2 2 0 00-2 2v7m16 0v5a2 2 0 01-2 2H6a2 2 0 01-2-2v-5m16 0h-2.586a1 1 0 00-.707.293l-2.414 2.414a1 1 0 01-.707.293h-3.172a1 1 0 01-.707-.293l-2.414-2.414A1 1 0 006.586 13H4"/>
+                </svg>
+            </div>
+            <p class="text-xs text-gray-400 font-medium">Tidak ada notifikasi</p>
+        </div>
+    @endforelse
+</div>
 
                         <!-- Footer Dropdown -->
                         <div class="px-4 py-2.5 bg-gray-50 border-t border-blue-100 text-center">
@@ -203,12 +213,6 @@
                     <!-- Dropdown User -->
                     <div x-show="open" @click.away="open = false" x-cloak 
                          class="absolute right-0 mt-2 w-48 bg-white rounded-xl shadow-xl border border-blue-100 z-50 animate-fade-in origin-top-right py-1">
-                        <a href="#" class="block px-4 py-2 text-xs text-gray-700 hover:bg-blue-50 hover:text-blue-700">
-                            <i class="fas fa-user mr-2 w-4"></i> Profil Saya
-                        </a>
-                        <a href="#" class="block px-4 py-2 text-xs text-gray-700 hover:bg-blue-50 hover:text-blue-700">
-                            <i class="fas fa-cog mr-2 w-4"></i> Pengaturan
-                        </a>
                         <div class="border-t border-gray-100 my-1"></div>
                         <form method="POST" action="{{ route('logout') }}">
                             @csrf

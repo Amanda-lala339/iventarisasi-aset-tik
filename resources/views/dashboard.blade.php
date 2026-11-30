@@ -90,30 +90,32 @@
 
     <!-- Summary Cards (Baris 1) -->
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 mb-3">
+        {{-- Kartu 1: Total Assets --}}
         <div class="relative block bg-white rounded-xl border border-gray-100 p-4 shadow-md shadow-blue-500/10 overflow-hidden cursor-default">
             <div class="text-gray-500 text-xs font-medium mb-2">Total assets</div>
             <div class="text-2xl font-bold text-gray-900">{{ $totalAssets }}</div>
-            <div class="text-xs text-gray-400 mt-0.5">all categories</div>
             <div class="absolute right-3 top-1/2 -translate-y-1/2">
                 <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-gray-400 to-gray-600 flex items-center justify-center shadow-md shadow-gray-500/30">
                     <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" /></svg>
                 </div>
             </div>
         </div>
+
+        {{-- Kartu 2: Data & Informasi --}}
         <a href="{{ route('assets.category.di') }}" class="group relative block bg-white rounded-xl border border-gray-100 p-4 shadow-md shadow-blue-500/10 hover:shadow-lg hover:shadow-blue-500/20 transition-all duration-300 hover:-translate-y-0.5 overflow-hidden">
             <div class="text-blue-600 text-xs font-medium mb-2">Data &amp; Informasi</div>
             <div class="text-2xl font-bold text-gray-900">{{ $dataInfoCount }}</div>
-            <div class="text-xs text-gray-400 mt-0.5">{{ $dataInfoPhysical }} physical · {{ $dataInfoVirtual }} virtual</div>
             <div class="absolute right-3 top-1/2 -translate-y-1/2">
                 <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-blue-400 to-blue-700 flex items-center justify-center shadow-md shadow-blue-500/40 transform transition-transform duration-300 group-hover:scale-110 group-hover:rotate-6">
                     <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8m-9 4h4" /></svg>
                 </div>
             </div>
         </a>
+
+        {{-- Kartu 3: Perangkat Lunak --}}
         <a href="{{ route('assets.category.pl') }}" class="group relative block bg-white rounded-xl border border-gray-100 p-4 shadow-md shadow-blue-500/10 hover:shadow-lg hover:shadow-blue-500/20 transition-all duration-300 hover:-translate-y-0.5 overflow-hidden">
             <div class="text-blue-600 text-xs font-medium mb-2">Perangkat Lunak</div>
             <div class="text-2xl font-bold text-gray-900">{{ $softwareCount }}</div>
-            <div class="text-xs text-gray-400 mt-0.5">{{ $softwareExpiring }} expiring soon</div>
             <div class="absolute right-3 top-1/2 -translate-y-1/2">
                 <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-blue-400 to-blue-700 flex items-center justify-center shadow-md shadow-blue-500/40 transform transition-transform duration-300 group-hover:scale-110 group-hover:rotate-6">
                     <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9" /></svg>
@@ -121,33 +123,35 @@
             </div>
         </a>
     </div>
-    
+
     <!-- Summary Cards (Baris 2) -->
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 mb-4">
+        {{-- Kartu 4: Perangkat Keras --}}
         <a href="{{ route('assets.category.pk') }}" class="group relative block bg-white rounded-xl border border-gray-100 p-4 shadow-md shadow-blue-500/10 hover:shadow-lg hover:shadow-blue-500/20 transition-all duration-300 hover:-translate-y-0.5 overflow-hidden">
             <div class="text-blue-600 text-xs font-medium mb-2">Perangkat Keras</div>
             <div class="text-2xl font-bold text-gray-900">{{ $hardwareCount }}</div>
-            <div class="text-xs text-gray-400 mt-0.5">across {{ $domains }} domains</div>
             <div class="absolute right-3 top-1/2 -translate-y-1/2">
                 <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-blue-400 to-blue-700 flex items-center justify-center shadow-md shadow-blue-500/40 transform transition-transform duration-300 group-hover:scale-110 group-hover:rotate-6">
                     <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" /></svg>
                 </div>
             </div>
         </a>
+
+        {{-- Kartu 5: Sarana Pendukung --}}
         <a href="{{ route('assets.category.sp') }}" class="group relative block bg-white rounded-xl border border-gray-100 p-4 shadow-md shadow-blue-500/10 hover:shadow-lg hover:shadow-blue-500/20 transition-all duration-300 hover:-translate-y-0.5 overflow-hidden">
             <div class="text-blue-600 text-xs font-medium mb-2">Sarana Pendukung</div>
             <div class="text-2xl font-bold text-gray-900">{{ $supportCount }}</div>
-            <div class="text-xs text-gray-400 mt-0.5">facility &amp; appliance</div>
             <div class="absolute right-3 top-1/2 -translate-y-1/2">
                 <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-blue-400 to-blue-700 flex items-center justify-center shadow-md shadow-blue-500/40 transform transition-transform duration-300 group-hover:scale-110 group-hover:rotate-6">
                     <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" /></svg>
                 </div>
             </div>
         </a>
+
+        {{-- Kartu 6: SDM & Pihak Ketiga --}}
         <a href="{{ route('assets.category.ps') }}" class="group relative block bg-white rounded-xl border border-gray-100 p-4 shadow-md shadow-blue-500/10 hover:shadow-lg hover:shadow-blue-500/20 transition-all duration-300 hover:-translate-y-0.5 overflow-hidden">
             <div class="text-blue-600 text-xs font-medium mb-2">SDM &amp; Pihak Ketiga</div>
             <div class="text-2xl font-bold text-gray-900">{{ $personnelCount }}</div>
-            <div class="text-xs text-gray-400 mt-0.5">personnel &amp; third party</div>
             <div class="absolute right-3 top-1/2 -translate-y-1/2">
                 <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-blue-400 to-blue-700 flex items-center justify-center shadow-md shadow-blue-500/40 transform transition-transform duration-300 group-hover:scale-110 group-hover:rotate-6">
                     <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" /></svg>
@@ -166,7 +170,7 @@
             </div>
             <div class="p-5 space-y-4">
                 @php $maxServerCount = max($serverTypes ?: [1]); @endphp
-                @foreach($serverTypes as $type => $count)
+                @forelse($serverTypes as $type => $count)
                     <div class="group">
                         <div class="flex items-center justify-between mb-1.5">
                             <span class="text-xs font-medium text-gray-700">{{ ucfirst($type) }}</span>
@@ -176,7 +180,9 @@
                             <div class="h-2.5 rounded-full bg-gradient-to-r from-blue-400 to-blue-600 shadow-sm shadow-blue-500/30 transition-all duration-500 ease-out group-hover:from-blue-500 group-hover:to-blue-700" style="width:{{ ($count / $maxServerCount) * 100 }}%"></div>
                         </div>
                     </div>
-                @endforeach
+                @empty
+                    <p class="text-xs text-gray-400 text-center py-4">Belum ada data server.</p>
+                @endforelse
             </div>
         </div>
 

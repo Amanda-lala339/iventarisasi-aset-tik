@@ -14,27 +14,19 @@ class DashboardController extends Controller
 {
     public function index()
     {
-        // Data & Informasi
-        $dataInfoCount = Asset::whereHas('category', fn ($q) => $q->where('code', 'DI'))->count();
-        $dataInfoPhysical = Asset::whereHas('category', fn ($q) => $q->where('code', 'DI'))
-            ->whereNotNull('storage_format')->count();
-        $dataInfoVirtual = $dataInfoCount - $dataInfoPhysical;
+        // Helper: query aset per kode kategori
+        $assetsByCategory = fn (string $code) =>
+            Asset::whereHas('category', fn ($q) => $q->where('code', $code));
 
-        // Perangkat Lunak
-        $softwareCount = Asset::whereHas('category', fn ($q) => $q->where('code', 'PL'))->count();
-        $softwareExpiring = Subdomain::where('status', 'Expiring')->count();
+        // Jumlah aset per kategori (hanya count, tanpa filter kolom tambahan)
+        $dataInfoCount  = $assetsByCategory('DI')->count();
+        $softwareCount  = $assetsByCategory('PL')->count();
+        $hardwareCount  = $assetsByCategory('PK')->count();
+        $supportCount   = $assetsByCategory('SP')->count();
+        $personnelCount = $assetsByCategory('PS')->count();
 
-        // Perangkat Keras
-        $hardwareCount = Asset::whereHas('category', fn ($q) => $q->where('code', 'PK'))->count();
-        $domains = Subdomain::select('domain')->distinct()->count();
-
-        // Sarana Pendukung
-        $supportCount = Asset::whereHas('category', fn ($q) => $q->where('code', 'SP'))->count();
-
-        // SDM & Pihak Ketiga
-        $personnelCount = Asset::whereHas('category', fn ($q) => $q->where('code', 'PS'))->count();
-
-        $totalAssets = $dataInfoCount + $softwareCount + $hardwareCount + $supportCount + $personnelCount;
+        // Total seluruh aset
+        $totalAssets = Asset::count();
 
         // Server type distribution
         $serverTypes = Server::selectRaw('type, COUNT(*) as count')
@@ -60,18 +52,12 @@ class DashboardController extends Controller
         $subdomains = Subdomain::with(['server', 'ips'])->orderBy('created_at', 'desc')->take(8)->get();
         $subdomainCount = Subdomain::count();
 
-        // ==========================================
-        // 1. Data 6 Riwayat Aktivitas Terbaru
-        // ==========================================
+        // Riwayat aktivitas terbaru
         $recentActivities = Activity::with('causer')->latest()->take(6)->get();
 
-        // ==========================================
-        // ✅ 2. Rasio Ketersediaan IP GLOBAL (AMAN dari memory overflow)
-        //    Tidak men-generate daftar IP, hanya aritmatika per subnet
-        // ==========================================
+        // Rasio ketersediaan IP global
         $totalCapacity = 0;
         $totalUsed = 0;
-
         foreach (Subnet::all() as $subnet) {
             $start = ip2long($subnet->start_ip);
             $end = ip2long($subnet->end_ip);
@@ -80,24 +66,16 @@ class DashboardController extends Controller
             }
             $totalUsed += ServerIp::where('subnet_id', $subnet->id)->count();
         }
-
         $totalEmpty = max($totalCapacity - $totalUsed, 0);
-        $percentAvailable = $totalCapacity > 0
-            ? round(($totalEmpty / $totalCapacity) * 100, 1)
-            : 0;
-
         $ipAvailabilityData = [
             'empty'            => $totalEmpty,
             'used'             => $totalUsed,
-            'percentAvailable' => $percentAvailable,
+            'percentAvailable' => $totalCapacity > 0 ? round(($totalEmpty / $totalCapacity) * 100, 1) : 0,
         ];
 
         return view('dashboard', compact(
             'totalAssets',
-            'dataInfoCount', 'dataInfoPhysical', 'dataInfoVirtual',
-            'softwareCount', 'softwareExpiring',
-            'hardwareCount', 'domains',
-            'supportCount', 'personnelCount',
+            'dataInfoCount', 'softwareCount', 'hardwareCount', 'supportCount', 'personnelCount',
             'serverTypes', 'osDistribution', 'osPercentages',
             'servers', 'serverCount',
             'subdomains', 'subdomainCount',
