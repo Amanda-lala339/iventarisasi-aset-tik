@@ -416,15 +416,15 @@
                             </div>
                             <div class="space-y-1">
                                 <label class="block text-sm font-medium text-gray-700">Jumlah Core (CPU)</label>
-                                <input type="number" name="cpu_cores" value="{{ old('cpu_cores') }}" class="input-standard w-full border border-gray-200 bg-white rounded-lg px-4 py-2.5 text-sm focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all" placeholder="Cth: 32" min="1">
+                                <input type="text" name="cpu_cores" value="{{ old('cpu_cores') }}" class="input-standard w-full border border-gray-200 bg-white rounded-lg px-4 py-2.5 text-sm focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all" placeholder="Cth: 32" min="1">
                             </div>
                             <div class="space-y-1">
                                 <label class="block text-sm font-medium text-gray-700">Kapasitas RAM (GB)</label>
-                                <input type="number" name="ram_gb" value="{{ old('ram_gb') }}" class="input-standard w-full border border-gray-200 bg-white rounded-lg px-4 py-2.5 text-sm focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all" placeholder="Cth: 128" min="1">
+                                <input type="text" name="ram_gb" value="{{ old('ram_gb') }}" class="input-standard w-full border border-gray-200 bg-white rounded-lg px-4 py-2.5 text-sm focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all" placeholder="Cth: 128" min="1">
                             </div>
                             <div class="space-y-1">
                                 <label class="block text-sm font-medium text-gray-700">Kapasitas Storage (GB)</label>
-                                <input type="number" name="storage_gb" value="{{ old('storage_gb') }}" class="input-standard w-full border border-gray-200 bg-white rounded-lg px-4 py-2.5 text-sm focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all" placeholder="Cth: 2000" min="1">
+                                <input type="text" name="storage_gb" value="{{ old('storage_gb') }}" class="input-standard w-full border border-gray-200 bg-white rounded-lg px-4 py-2.5 text-sm focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all" placeholder="Cth: 2000" min="1">
                             </div>
                         </div>
                     </div>
